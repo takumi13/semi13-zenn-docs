@@ -110,7 +110,7 @@ OIDCクライアントのMTI
 以下のシーケンスに基づくOIDCクライアントのバックエンドを実装します。
 
 なお、フロントエンドの実装はOIDCクライアントのデモンストレーションの都合、各種リクエストパラメータ/レスポンスを表示することを中心とした実装としています。
-![](/images/2.1.AuthorizationCodeFlow.png)
+![](/images/20251220_fapi1-part1-baseline/2.1.AuthorizationCodeFlow.png)
 *[2.1.AuthorizationCodeFlow.pu](https://github.com/takumi13/keycloak-idp-rp/blob/feature/ph02.3/security_enhanced/docs/2.%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9/plantuml/2.1.AuthorizationCodeFlow.pu)*
 
 #### ○ Authorization Code Flow対応
@@ -781,7 +781,7 @@ OIDCクライアントのMTI
 :::
 
 以下のシーケンスを実現します。
-![](/images/2.2.1.mTLS_TokenRequest.png)
+![](/images/20251220_fapi1-part1-baseline/2.2.1.mTLS_TokenRequest.png)
 *[2.2.1.mTLS_TokenRequest.pu](https://github.com/takumi13/keycloak-idp-rp/blob/feature/ph02.3/security_enhanced/docs/2.%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9/plantuml/2.2.1.mTLS_TokenRequest.pu)*
 
 ###### Token Request with mTLS
@@ -955,7 +955,7 @@ mTLS通信のための準備はすべて`KeycloakHttpClientFactory`に委譲し�
 という一連の処理を実行できます。
 
 最終的には以下のようなシーケンスに沿ってmTLS通信によるトークン要求を実行する流れとなります。
-![](/images/2.2.2.mTLS_TokenRequestDetails.png)
+![](/images/20251220_fapi1-part1-baseline/2.2.2.mTLS_TokenRequestDetails.png)
 *[2.2.2.mTLS_TokenRequestDetails.png](https://github.com/takumi13/keycloak-idp-rp/blob/feature/ph02.3/security_enhanced/docs/2.%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9/plantuml/2.2.2.mTLS_TokenRequestDetails.pu)*
 
 ### 3. デモンストレーション
@@ -968,7 +968,7 @@ OIDCクライアントから`Authorization Request`を開始するエンドポ�
 ```
 https://localhost:8081/authorization-flow
 ```
-![](/images/3.1.AuthorizationRequest.png)
+![](/images/20251220_fapi1-part1-baseline/3.1.AuthorizationRequest.png)
 
 `Authorize`ボタンを押下すると、画面に記載のパラメータを使ってKeycloakへ`Authorization Request`を行います。
 ```
@@ -984,7 +984,7 @@ https://localhost:8443/realms/myrealm/protocol/openid-connect/auth
 ```
 
 その後KeycloakのUser Signinページが表示されるため、作成したUserのID/PWを入力して`Sign in`ボタンを押下します。
-![](/images/3.1.Signin.png)
+![](/images/20251220_fapi1-part1-baseline/3.1.Signin.png)
 
 #### 3.2. Authorization Response
 
@@ -996,7 +996,7 @@ https://localhost:8081/callback
 &iss=https%3A%2F%2Flocalhost%3A8443%2Frealms%2Fmyrealm
 &code=b29387d8-9e8d-ecf4-2376-f4bb79b59532.5a55d42a-96cf-8eb1-1dac-c5b2d6742b14.7dd8b29d-c8da-459f-9f3c-545b753026a6
 ```
-![](/images/3.2.AuthorizationResponse.png)
+![](/images/20251220_fapi1-part1-baseline/3.2.AuthorizationResponse.png)
 
 #### 3.3. Token Request
 
@@ -1014,12 +1014,12 @@ grant_type=authorization_code
 &state=ba757414-00a1-4202-a225-9a2e85ae9e71
 &code_verifier=VxRYK91fgxA48SL_IYt7-K9JPHl5.NF_TOYCuKfJvHtHP0dB..3YBBJYoBEFLU09GQ
 ```
-![](/images/3.3.TokenRequest.png)
+![](/images/20251220_fapi1-part1-baseline/3.3.TokenRequest.png)
 
 #### 3.4. Token Response
 
 応答から`access_token`と`id_token`を受け取ることができます。画面表示前に、バックエンドでこれらのパラメータの`key-value`を2.1.4の方法に従って検証しています。
-![](/images/3.4.TokenResponse.png)
+![](/images/20251220_fapi1-part1-baseline/3.4.TokenResponse.png)
 
 ## 4. おわりに
 
