@@ -9,7 +9,7 @@ publication_name: "oidfj"
 
 ## 0. はじめに
 
-こんにちは、@semi13 です。
+こんにちは。@semi13 です。
 
 先日、TG40WGメンバの数人と崎村氏（Nat Sakimura / OpenID Foundation理事長）とのWeb対談を行いました。対談の目的は、OpenID Connect Core 1.0の仕様策定をおこなった崎村氏本人が、仕様策定の背景や当時考えていたことなど、いわば崎村氏が認識している暗黙知を引き出すことでした。
 
