@@ -23,19 +23,19 @@ publication_name: "oidfj"
 
 そもそも論ですが、[RFC 6749: The OAuth 2.0 Authorization Framework](https://datatracker.ietf.org/doc/html/rfc6749) が2012年10月にFinal化、その約1年半後の2014年2月に[OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0-final.html)はFinal化しました。
 
-OAuth2.0/OpenID Connectの世界が始まってから記事執筆時点（2026年11月）までに、すでに十二支が一周するほどの時が流れています。
+OAuth2.0/OpenID Connectの世界が始まってから記事執筆時点（2026年12月）までに、すでに十二支が一周するほどの時が流れています。
 
 本記事の執筆者は、2022年4月に新社会人になり、同年からデジタルアイデンティティの世界にはじめて足を突っ込みました。もちろん、そのころにはOpenID ConnectはIDフェデレーションを実現する標準的な手段として日本国内で広く認知され、多くのWebアプリケーションに（そのクライアント機能が）実装されていました。
 
-12年という月日は決して短くはありませんが、標準化されていない、もしくはされているがセキュリティホールも多く存在した過去のID管理/認証認可のための実装の一つ一つが、「OpenID Connect」という一つの仕様に収束していった世界の流れを想像すると、12年間でそれがデファクトスタンダードになった事実は十分すぎるほと「速い（≠早い）」と感じます。
+12年という月日は決して短くはありませんが、標準化されていなかった過去のID管理/認証認可のための実装の一つ一つが、「OpenID Connect」という一つの仕様に収束していった世界の流れを想像すると、それがデファクトスタンダードになるまでの普及スピードは非常に「速い（≠早い）」と感じます。
 
 では、OpenID Connectが世に放たれる以前、
 
 *つまり、この標準仕様を策定中の時代には、*
 
-どのような問題/課題意識があったのでしょうか。そして、OpenID Connect Core1.0の作成者の一人である崎村氏は、どのような思いでこの仕様の策定を牽引したのでしょうか。
+どのような問題/課題意識があったのでしょうか。
 
-今回は、OpenID Connect Core1.0の生みの親である崎村氏に、仕様策定当時の思いをお伺いしました。
+今回は、OpenID Connect Core1.0の生みの親である崎村氏に、仕様策定当時の想いをお伺いしました。
 
 ## 2. 崎村氏の話から考えるOIDC Core1.0が作りたかった世界を深堀り
 
@@ -53,11 +53,11 @@ OAuth2.0/OpenID Connectの世界が始まってから記事執筆時点（2026�
 もちろんこれだけではありませんが、まずは
 
 * サイトごとのパスワード管理の複雑さ解消
-* ログインのUX向上
+* ログイン操作のUX向上
 
 を実現したい思いがあったことがわかりました。
 
-なお、耳タコだとは思いますがOpenID Connect Core1.0の[1. Introduction](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#Introduction)には、以下のような仕様策定の背景が記載されています。
+ちなみに、OpenID Connect Core1.0の[1. Introduction](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#Introduction)には、以下のような仕様策定の背景が記載されています。
 
 RFC6749で定義されたOAuth2.0 Authorization FrameworkにID Tokenの考え方を導入することで、（クライアントがユーザ認証をするのに必要な）アイデンティティ情報をクライアントへ提供できるようになるということです。
 
@@ -102,7 +102,7 @@ RFC6749で定義されたOAuth2.0 Authorization FrameworkにID Tokenの考え方
 
 つまり、OpenID Connect Core1.0は、DCRによるクライアント登録（`Dynamic Registration`）をOPへクライアントを登録する基本的な方法という位置付けで記載しています。この背景が分かり、私もようやく(※2)崎村氏の発言内容に納得感を得ることができました。
 
-(※2)執筆者は実務においてCIAMの導入/開発に従事しており、そのユースケースにおいては、OPの管理者向けサイトからOIDCクライアントを事前に手動登録することがほとんどだったので、Dynamic Registrationによるクライアント登録自体が正直新鮮でした。
+(※2)執筆者は実務においてCIAMサービスの導入/開発に従事しており、当該サービスにおいてはOPの管理者向けサイトからOIDCクライアントを事前に手動登録するユースケースしか経験がなかったため、Dynamic Registrationによるクライアント登録自体が正直新鮮でした。
 
 ちなみに、Core1.0の[17.1. Personally Identifiable Information](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#PII) にはさらっと以下の記載があります。
 
@@ -122,13 +122,13 @@ RFC6749で定義されたOAuth2.0 Authorization FrameworkにID Tokenの考え方
 
 > TG40WG「OpenID Connecが登場する以前の課題として、先ほどパスワードの観点と同意管理の観点をお話しいただきました。ほかに技術面や実装面では具体的にどのような困難があったのでしょうか」
 >
-> 崎村氏「当時も"`SAML`"や"`OpenID 2.0`"は存在していました。しかし、最大の問題は実装上の相互接続性が極めて低く、セキュリティホールが出続けていた点です。これはアーキテクチャレベルで避けられない問題でした。」
+> 崎村氏「当時も`SAML`や`OpenID 2.0`は存在していました。しかし、最大の問題は実装上の相互接続性が極めて低く、セキュリティホールが出続けていた点です。これはアーキテクチャレベルで避けられない問題でした。」
 >
-> 崎村氏「たとえばSAMLでは、`Unicode`の正規化（`Canonicalization`）や`XML`正規化（`XML-C14N`）を行い、`XPath`で指定した箇所に署名する仕様でした。しかし、署名元システムや検証先システムのそれぞれのミドルウェアが、非ASCII文字の解釈を同じようにしてくれるとは限りません。もし異なれば、署名検証が通らなくなります。さらにXMLパーサーの実装自体が極めて複雑になり、実装の不備を突く脆弱性が次々と生まれ、根本的な収束が望めない状態でした。SAML実装でよく使われる`libxml2`(※3)なども、本来はAttack Surfaceが広すぎるためセキュリティ用途での使用が推奨されていないほどです」
+> 崎村氏「たとえばSAMLでは、`Unicode`の正規化（`Canonicalization`）や`XML`正規化（`XML-C14N`）を行い、`XPath`で指定した箇所に署名する仕様でした。しかし、署名元システムや検証先システムのそれぞれのミドルウェアが、非ASCII文字を同じロジックで解釈してくれるとは限りません。もし異なれば、署名検証が通らなくなります。さらにXMLパーサーの実装自体が極めて複雑になり、実装の不備を突く脆弱性が次々と生まれ、根本的な収束が望めない状態でした。SAML実装でよく使われる`libxml2`(※3)なども、本来はAttack Surfaceが広すぎるためセキュリティ用途での使用が推奨されていないほどです」
 >
-> TG40WG「技術仕様としては実現可能でも、パーサーの複雑さや文字の正規化問題によって、安全かつ正しく実装する難易度が極めて高かったわけですね」
+> TG40WG「技術仕様としては実現可能でも、パーサーの複雑さや統一されていない文字の正規化方法などによって、安全かつ正しく実装することが難しかったわけですね」
 >
-> 崎村氏「その通りです。だからこそ、Core1.0の策定にあたって定めた極めて重要な方針が**徹底的な単純化**でした。具体的には、初期の設計決定として**正規化は行わないこと**、そして**ASCIIアーマリング（ASCII Armoring）を採用すること**を決めました」
+> 崎村氏「その通りです。だからこそ、Core 1.0の策定時に定めた重要な方針が**徹底的な単純化**でした。具体的には、初期の設計決定として**正規化は行わないこと**、そして**ASCIIアーマリング（ASCII Armoring）を採用すること**を決めました」
 >
 > TG40WG「ASCIIアーマリングとは、署名対象のデータをすべてASCII文字の範囲内に収めてやり取りする手法ですね」
 >
@@ -140,7 +140,7 @@ RFC6749で定義されたOAuth2.0 Authorization FrameworkにID Tokenの考え方
 
 (※3)libxml2: <https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home>
 
-（少なくとも話を聞いた当時の私は）かのにかりぜーじょん？あすきーあーまりんぐ？りぶxml？本当に何の話をしているんだ？状態でしたが、本記事の執筆を通じて、なんとなく崎村氏が話されていたことの内容を理解できました。
+少なくとも対談中の私は「かのにかりぜーじょん？あすきーあーまりんぐ？りぶxml？本当に何の話をしているんだ？」状態でしたが、本記事の執筆を通じて、なんとなく崎村氏が話されていた内容を理解できました。
 
 XMLの署名検証はW3CのXML-Signature Syntax and Processingにおける [3.2 Core Validation](https://www.w3.org/Signature/Drafts/WD-xmldsig-core-200003plc/Overview.html#sec-CoreValidation) にその方法が概説されています。
 
@@ -153,17 +153,17 @@ XMLの署名検証はW3CのXML-Signature Syntax and Processingにおける [3.2 
 仕様としては、XML署名上に`SignedInfo`のタグがあれば、そこに記載された正規化方法（`CanonicalizationMethod`）に従って正規化することを定めていますが、実態として当時のシステムの実装では
 
 * そもそも`SignedInfo`のタグが無い
-* タグがあっても、署名元と検証先とで正規化を行うライブラリやミドルウェアの仕様差異により、改行・空白などに対する処理が微妙に異なり変換/正規化処理が一致しない
+* タグがあっても、署名元と検証先とで正規化を行うライブラリやミドルウェアの仕様差異により、変換/正規化処理が一致しない（改行・空白などに対する処理が微妙に違うとか？）
 
 といったことが多発していたのだろうと想像しました。
 
-これを回避するために、崎村氏はCore1.0の仕様、特にID Tokenを（同じく崎村氏自身が策定した仕様である）[JSON Web Token (JWT)](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-json-web-token)の方式で定義することで
+これを回避するために、崎村氏はCore1.0の仕様、特にID Tokenを（同じく崎村氏自身が策定した仕様である）[JSON Web Token (JWT)](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-json-web-token) の方式で定義することで
 
 ```
 [JOSE Header].[JWS Payload].[JWS Signature]
 ```
 
-のように`.`でつないだ各文字列をBase64URLエンコードした文字列（=[JSON Web Signature (JWS)](https://datatracker.ietf.org/doc/html/draft-ietf-jose-json-web-signature)）としてID TokenをASCII文字列で表現できるようにしました。
+のように`.`でつないだ各文字列をBase64URLエンコードした文字列（=[JSON Web Signature (JWS)](https://datatracker.ietf.org/doc/html/draft-ietf-jose-json-web-signature)）、すなわちASCII文字列で表現できるようにしました。
 
 つまり、JWSの3.2章に記載の以下方式で表現できるようにしました。
 
@@ -177,7 +177,7 @@ XMLの署名検証はW3CのXML-Signature Syntax and Processingにおける [3.2 
 > BASE64URL(JWS Signature)
 > ```
 
-またこれも耳タコですが、実際Core1.0の[2. ID Token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) には以下の通り記載されています。
+実際、Core1.0の[2. ID Token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) には以下の通り記載されています。
 
 > ID Token は JSON Web Token (JWT) [JWT] である. \
 > .. \
@@ -216,7 +216,7 @@ OpenID Connect Core1.0は、エンドユーザにとってのパスワード管�
 
 また、RPがどのOPと連携するかについても、崎村氏が「本来の姿」として挙げられたのは、以下の流れでした。
 
-> 崎村氏「本来は、アカウントURIを入力して、OpenIDプロバイダー（OP）をディスカバリしてメタデータを取得し、DCR（ダイナミックレジストレーション）する、という流れが本来のCore1.0の姿だった。」
+> 崎村氏「本来は、アカウントURIを入力して、OpenIDプロバイダー（OP）をディスカバリしてメタデータを取得し、DCR（ダイナミックレジストレーション）する、という流れが本来のCore 1.0の姿だった。」
 
 2-2章で触れたDCRの話が、ここでも出てきました。
 
@@ -224,9 +224,11 @@ OpenID Connect Core1.0は、エンドユーザにとってのパスワード管�
 
 この流れのうち、OPの発見については、[OpenID Connect Discovery 1.0の1. Introduction](https://openid.net/specs/openid-connect-discovery-1_0.html#Introduction)に以下の記載があります。
 
-> OpenID Connect uses WebFinger [RFC7033] to locate the OpenID Provider for an End-User.
+> In order for an OpenID Connect Relying Party to utilize OpenID Connect services for an End-User, the RP needs to know where the OpenID Provider is. OpenID Connect uses WebFinger [RFC7033] to locate the OpenID Provider for an End-User. This process is described in Section 2.
 
-ユーザのOPを見つけるためにWebFingerを使う、ということです。同じ節では、OPを特定した後に、OAuth 2.0のエンドポイントの場所等を含む構成情報を、所定の場所からJSONドキュメントとして取得することも説明されています。
+> Once the OpenID Provider has been identified, the configuration information for that OP is retrieved from a well-known location as a JSON [RFC8259] document, including its OAuth 2.0 endpoint locations. This process is described in Section 4.
+
+RPはユーザのOPを見つけるために [RFC7033: WebFinger](https://datatracker.ietf.org/doc/html/rfc7033/) を使うことを想定していました（ここではWebFingerの説明は省きます）。
 
 また、[OpenID Connect Dynamic Client Registration 1.0の1. Introduction](https://openid.net/specs/openid-connect-registration-1_0.html#Introduction)には、以下の記載があります。
 
@@ -247,15 +249,11 @@ RPがOPに登録する方法と、その登録情報を取得する方法を定�
 > client_id: Client の redirect_uri 値.  
 > client_secret_expires_at: 0
 
-Self-Issued OPでも同じようにDCRを行う、というわけではありません。
-
-また、Core1.0の[15.3. Discovery and Registration](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#DiscoveryAndRegistration)では、事前登録のないRPとOPとのやりとりをサポートする場合について、DiscoveryとDCRの仕様を挙げた上で、以下のように記載しています（文末を抜粋）。
+また、Core1.0の[15.3. Discovery and Registration](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#DiscoveryAndRegistration)では、事前登録のないRPとOPとのやりとりをサポートする場合について、DiscoveryとDCRの仕様を挙げた上で、以下のように記載しています。
 
 > しかし, 事前登録のない Relying Party と OpenID Provider 間の予期しないやりとりをサポートすることを選択したならば, OpenID Discovery 1.0 [OpenID.Discovery] と OpenID Connect Dynamic Client Registration 1.0 [OpenID.Registration] の仕様で定義されているファシリティを実装するべきである (SHOULD).
 
-この節では、あらかじめOPとRPの組み合わせが設定されている場合は、動的なDiscoveryやクライアント登録が不要なことも認めています。
-
-つまり、見出しの「本来の姿」は崎村氏が目指していた使われ方を指しており、すべてのRP/OPにDiscoveryとDCRの利用が必須という意味ではありません。それでも、ユーザが指定したOPと、その場で連携するための方法まで仕様として用意されていたことがわかります。
+崎村氏が目指していた「本来の姿」は、すべてのRP/OPにDiscoveryとDCRの利用が必須という意味ではありませんが、ユーザが指定したOPと、その場で連携するための方法まで仕様として用意されていたことはわかります。
 
 では、なぜログイン画面では、アカウントURIの入力よりもIdPのボタンをよく見かけるのでしょうか。崎村氏は、特にモバイルでの入力の難しさを挙げられていました。
 
