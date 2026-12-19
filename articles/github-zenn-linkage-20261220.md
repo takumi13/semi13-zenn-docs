@@ -1,5 +1,5 @@
 ---
-title: "【崎村ラジオ第1弾】OpenID Connect Core1.0が作りたかった世界"
+title: "OpenID Connect Core 1.0が作りたかった世界"
 emoji: "🔐"
 type: "idea" # tech: 技術記事 / idea: アイデア
 topics: [OIDC]
@@ -11,11 +11,16 @@ publication_name: "oidfj"
 
 こんにちは。@semi13 です。
 
-先日、TG40WGメンバの数人と崎村氏（Nat Sakimura / OpenID Foundation理事長）とのWeb対談を行いました。対談の目的は、OpenID Connect Core 1.0の仕様策定をおこなった崎村氏本人が、仕様策定の背景や当時考えていたことなど、いわば崎村氏が認識している暗黙知を引き出すことでした。
+先日、TG40WGメンバーの数人と崎村夏彦氏（Nat Sakimura / 以下、崎村氏(※)）とのWeb対談を行いました。崎村氏は米国OpenID Foundationの理事長であり、OpenID Connect Core 1.0やPKCE(RFC7636)、JWT(RFC7519)、FAPIなどの仕様策定に携わりました。
 
-この対談の中で得られた崎村氏の発言を基に、内容の解説や考察を「崎村ラジオ」として全4つの記事にて投稿することで、崎村氏の暗黙知を記事というテキスト情報として世に発信します。
+実務において毎日触れている技術仕様の生みの親ということもあり、筆者目線では直接お話を伺える機会を得られるだけで非常に光栄に思っています。
 
-本記事「崎村ラジオ第1弾」のテーマ１として、崎村氏がOpenID Conenct Core 1.0が作りたかった世界について深堀していきます。
+対談の目的は、OpenID Connect Core 1.0の仕様策定に携わった崎村氏本人が、仕様策定の背景や当時考えていたことなど、いわば崎村氏が認識している暗黙知を引き出し、記事というテキスト情報として世に発信することです。
+
+本記事は対談記事の第1弾です。OpenID Connect Core 1.0が作りたかった世界について、崎村氏との対談の様子を深堀りしていきます。
+
+(※)崎村氏の詳細については以下をご参照ください。  
+https://www.sakimura.org/about-me/
 
 ## 1. 背景
 
@@ -35,13 +40,13 @@ OAuth2.0/OpenID Connectの世界が始まってから記事執筆時点（2026�
 
 どのような問題/課題意識があったのでしょうか。
 
-今回は、OpenID Connect Core1.0の生みの親である崎村氏に、仕様策定当時の想いをお伺いしました。
+今回は、OpenID Connect Core 1.0の生みの親である崎村氏に、仕様策定当時の想いをお伺いしました。
 
-## 2. 崎村氏の話から考えるOIDC Core1.0が作りたかった世界を深堀り
+## 2. 崎村氏の話から考えるOpenID Connect Core 1.0が作りたかった世界を深堀り
 
 ### 2-1. IdPの集約によるエンドユーザに対する恩恵
 
-まずは「OpenID Connect Core1.0の仕様策定時に抱いていた思い」をお伺いしたときに、崎村氏が話されていた内容を引用します。
+まずは「OpenID Connect Core 1.0の仕様策定時に抱いていた思い」をお伺いしたときに、崎村氏が話されていた内容を引用します。
 
 ---
 
@@ -57,7 +62,7 @@ OAuth2.0/OpenID Connectの世界が始まってから記事執筆時点（2026�
 
 を実現したい思いがあったことがわかりました。
 
-ちなみに、OpenID Connect Core1.0の[1. Introduction](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#Introduction)には、以下のような仕様策定の背景が記載されています。
+ちなみに、OpenID Connect Core 1.0の[1. Introduction](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#Introduction)には、以下のような仕様策定の背景が記載されています。
 
 RFC6749で定義されたOAuth2.0 Authorization FrameworkにID Tokenの考え方を導入することで、（クライアントがユーザ認証をするのに必要な）アイデンティティ情報をクライアントへ提供できるようになるということです。
 
@@ -96,15 +101,15 @@ RFC6749で定義されたOAuth2.0 Authorization FrameworkにID Tokenの考え方
 > * **tos_uri**
 >   * OPTIONAL. URL that the Relying Party Client provides to the End-User to read about the Relying Party's terms of service. The value of this field MUST point to a valid web page. The OpenID Provider SHOULD display this URL to the End-User if it is given. If desired, representation of this Claim in different languages and scripts is represented as described in Section 2.1.
 
-なお、これは執筆者の経験不足ゆえのことですが、崎村氏の話を当時聞いていたときは「なぜいきなりDCRのパラメータの話に飛んだのだろうか？」と疑問に感じていました。その後、本記事を執筆するために仕様書を読み返していると、OpenID Connet Core1.0の[1. Introduction](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#Introduction)の最後に以下の記載があることに気づきました。
+なお、これは執筆者の経験不足ゆえのことですが、崎村氏の話を当時聞いていたときは「なぜいきなりDCRのパラメータの話に飛んだのだろうか？」と疑問に感じていました。その後、本記事を執筆するために仕様書を読み返していると、OpenID Connet Core 1.0の[1. Introduction](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#Introduction)の最後に以下の記載があることに気づきました。
 
 > Relying Party は OpenID Provider 利用に必要なクレデンシャルを取得し, OP 利用に必要な情報を登録しているものとする. これの処理は通常 OpenID Connect Dynamic Client Registration 1.0 [OpenID.Registration] にある Dynamic Registration を通じて行われるが, その他の手段で行われることもある.
 
-つまり、OpenID Connect Core1.0は、DCRによるクライアント登録（`Dynamic Registration`）をOPへクライアントを登録する基本的な方法という位置付けで記載しています。この背景が分かり、私もようやく(※2)崎村氏の発言内容に納得感を得ることができました。
+つまり、OpenID Connect Core 1.0は、DCRによるクライアント登録（`Dynamic Registration`）をOPへクライアントを登録する基本的な方法という位置付けで記載しています。この背景が分かり、私もようやく(※2)崎村氏の発言内容に納得感を得ることができました。
 
 (※2)執筆者は実務においてCIAMサービスの導入/開発に従事しており、当該サービスにおいてはOPの管理者向けサイトからOIDCクライアントを事前に手動登録するユースケースしか経験がなかったため、Dynamic Registrationによるクライアント登録自体が正直新鮮でした。
 
-ちなみに、Core1.0の[17.1. Personally Identifiable Information](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#PII) にはさらっと以下の記載があります。
+ちなみに、Core 1.0の[17.1. Personally Identifiable Information](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#PII) にはさらっと以下の記載があります。
 
 > **17.1.  Personally Identifiable Information**
 >
@@ -112,7 +117,7 @@ RFC6749で定義されたOAuth2.0 Authorization FrameworkにID Tokenの考え方
 >
 > Only necessary UserInfo data should be stored at the Client and the Client SHOULD associate the received data with the purpose of use statement.
 
-この記事の余白はPIIやconsentの詳細を書くには狭すぎるので割愛しますが、Core1.0の`17. Privacy Considerations`は、ユーザ同意を認証時かそれ以前に取得する必要があると確かに明記していました。
+この記事の余白はPIIやconsentの詳細を書くには狭すぎるので割愛しますが、Core 1.0の`17. Privacy Considerations`は、ユーザ同意を認証時かそれ以前に取得する必要があると確かに明記していました。
 
 ### 2-3. OIDCを通じてとにかく実装を単純化したかった
 
@@ -157,7 +162,7 @@ XMLの署名検証はW3CのXML-Signature Syntax and Processingにおける [3.2 
 
 といったことが多発していたのだろうと想像しました。
 
-これを回避するために、崎村氏はCore1.0の仕様、特にID Tokenを（同じく崎村氏自身が策定した仕様である）[JSON Web Token (JWT)](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-json-web-token) の方式で定義することで
+これを回避するために、崎村氏はCore 1.0の仕様、特にID Tokenを（同じく崎村氏自身が策定した仕様である）[JSON Web Token (JWT)](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-json-web-token) の方式で定義することで
 
 ```
 [JOSE Header].[JWS Payload].[JWS Signature]
@@ -177,13 +182,13 @@ XMLの署名検証はW3CのXML-Signature Syntax and Processingにおける [3.2 
 > BASE64URL(JWS Signature)
 > ```
 
-実際、Core1.0の[2. ID Token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) には以下の通り記載されています。
+実際、Core 1.0の[2. ID Token](https://openid.net/specs/openid-connect-core-1_0.html#IDToken) には以下の通り記載されています。
 
 > ID Token は JSON Web Token (JWT) [JWT] である. \
 > .. \
 > ID Token は JWS [JWS] を使って署名されなければならない (MUST). また任意で JWS [JWS] によって署名し, JWE [JWE] によって暗号化することもできる. これにより, 認証, 完全性, 否認防止, および任意で機密性を提供する (Section 16.14 参照)
 
-OpenID Connect Core1.0は、エンドユーザにとってのパスワード管理が煩雑という「ユーザ体験」を損なう状況を改善するのと同時に、当時のシステムがミドルウェアレベルで抱えていた技術的課題（正規化処理等）を仕様として解決することを目的に、崎村氏が策定した仕様であることがわかりました。
+OpenID Connect Core 1.0は、エンドユーザにとってのパスワード管理が煩雑という「ユーザ体験」を損なう状況を改善するのと同時に、当時のシステムがミドルウェアレベルで抱えていた技術的課題（正規化処理等）を仕様として解決することを目的に、崎村氏が策定した仕様であることがわかりました。
 
 （参考） \
 本章をLuisGot氏の [show-meスキル（show-me/SKILL.md）](https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md) を利用して要約しました。以下の通りです。
@@ -202,17 +207,17 @@ OpenID Connect Core1.0は、エンドユーザにとってのパスワード管�
 >
 > 崎村氏「その通りです。OpenID Connectが『中央集権』と言われると『何言ってんじゃ』と思うわけですよね（笑）」
 >
-> TG40WG「Core1.0にSelf-Issued OPが入っているにも関わらず、そう言われますからね（笑）」
+> TG40WG「Core 1.0にSelf-Issued OPが入っているにも関わらず、そう言われますからね（笑）」
 >
 > 崎村氏「それでも大規模なIdPに収束していくのは、そっちの方がコストが安いからですね。」
 
 ---
 
-実際にCore1.0の[7. Self-Issued OpenID Provider](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#SelfIssued)では、Self-Issued OpenID Providerについて、以下のように説明されています。
+実際にCore 1.0の[7. Self-Issued OpenID Provider](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#SelfIssued)では、Self-Issued OpenID Providerについて、以下のように説明されています。
 
 > 私有の self-hosted な OpenID Provider であり, 自己署名つきの ID Token を発行するもの
 
-個人がOPを持つという話は、仕様策定者の理想として語られているだけでなく、Core1.0の中にも記載されているわけです。
+個人がOPを持つという話は、仕様策定者の理想として語られているだけでなく、Core 1.0の中にも記載されているわけです。
 
 また、RPがどのOPと連携するかについても、崎村氏が「本来の姿」として挙げられたのは、以下の流れでした。
 
@@ -242,14 +247,14 @@ RPがOPに登録する方法と、その登録情報を取得する方法を定�
 2. OPの構成情報を取得し、認証エンドポイント等のメタデータを確認する
 3. DCRでRPの情報をOPに登録し、`client_id`等の利用に必要な情報を取得する
 
-なお、これは通常のOPに対するDiscovery/DCRの流れです。先ほどのSelf-Issued OPについては、Core1.0の[7.2. Self-Issued OpenID Provider Registration](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#SelfIssuedRegistration)に、以下の記載があります。
+なお、これは通常のOPに対するDiscovery/DCRの流れです。先ほどのSelf-Issued OPについては、Core 1.0の[7.2. Self-Issued OpenID Provider Registration](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#SelfIssuedRegistration)に、以下の記載があります。
 
 > Self-Issued OP を使う際は登録は必要ない. Client は登録しなくても OP に登録したかのように振る舞い, 以下の Client Registration Response を得る.
 >
 > client_id: Client の redirect_uri 値.  
 > client_secret_expires_at: 0
 
-また、Core1.0の[15.3. Discovery and Registration](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#DiscoveryAndRegistration)では、事前登録のないRPとOPとのやりとりをサポートする場合について、DiscoveryとDCRの仕様を挙げた上で、以下のように記載しています。
+また、Core 1.0の[15.3. Discovery and Registration](https://openid-foundation-japan.github.io/openid-connect-core-1_0.ja.html#DiscoveryAndRegistration)では、事前登録のないRPとOPとのやりとりをサポートする場合について、DiscoveryとDCRの仕様を挙げた上で、以下のように記載しています。
 
 > しかし, 事前登録のない Relying Party と OpenID Provider 間の予期しないやりとりをサポートすることを選択したならば, OpenID Discovery 1.0 [OpenID.Discovery] と OpenID Connect Dynamic Client Registration 1.0 [OpenID.Registration] の仕様で定義されているファシリティを実装するべきである (SHOULD).
 
@@ -271,7 +276,7 @@ RPがOPに登録する方法と、その登録情報を取得する方法を定�
 
 ## 3. まとめ
 
-本テーマ「OpenID Connect Core1.0が作りたかった世界」は、OpenID Connectがすでに当たり前に使われている時代からアイデンティティの世界に足を踏み込んだ執筆者が、仕様策定当時にどのような問題/課題意識があったのかを知りたい、という思いから生まれました。
+本テーマ「OpenID Connect Core 1.0が作りたかった世界」は、OpenID Connectがすでに当たり前に使われている時代からアイデンティティの世界に足を踏み込んだ執筆者が、仕様策定当時にどのような問題/課題意識があったのかを知りたい、という思いから生まれました。
 
 崎村氏との対話において最も印象に残ったのは、普段の実務で利用している仕様の一つ一つに、当時の課題を解決したいという具体的な思いがあったことです。今回の対話と仕様書の読み返しを通じて
 
