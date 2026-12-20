@@ -3,7 +3,7 @@ title: "WebAuthのPQC移行手段をExplainerも含めて整理する"
 emoji: "🗝"
 type: "idea" # tech: 技術記事 / idea: アイデア
 topics: ["passkey", "webauthn", "pqc"]
-published: false
+published: true
 ---
 
 この記事はDigital Identity技術勉強会 #iddance Advent Calendar 2026の12/21分の記事です。  
