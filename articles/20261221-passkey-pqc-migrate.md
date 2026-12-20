@@ -3,8 +3,11 @@ title: "WebAuthのPQC移行手段をExplainerも含めて整理する"
 emoji: "🗝"
 type: "idea" # tech: 技術記事 / idea: アイデア
 topics: ["passkey", "webauthn", "pqc"]
-published: false
+published: true
 ---
+
+この記事はDigital Identity技術勉強会 #iddance Advent Calendar 2026の12/21分の記事です。  
+https://qiita.com/advent-calendar/2026/iddance
 
 本記事では、PQC対応済パスキーへの移行方式について、現在提案されている2つの方式と、2026年12月現在でも利用可能な方式について、それぞれ私の理解を整理します。
 
@@ -30,7 +33,7 @@ Assertion直後にAttestationする必要があり、エンドユーザ目線で
 画面遷移イメージ  
 ![](/images/passkey-pqc-migrate/webauthn_pqc_migration.png)
 
-### 2-2. 現在提案されている検討中の2方式（Explaine）
+### 2-2. 現在提案されている検討中の2方式（Explainer）
 
 時系列としては共同声明よりも前ですが、WebAuthnについても2026年4月22日にMicrosoftが既存のパスキーをPQC（ML-DSA等）へ移行する方法を議論するissueを起票しています。
 
@@ -53,9 +56,9 @@ Assertion直後にAttestationする必要があり、エンドユーザ目線で
 > WebAuthn virtual authenticator: Post-quantum algorithm upgrade support  
 > https://issues.chromium.org/issues/594824272
 
-## 3. Explaineの現状理解
+## 3. Explainerの現状理解
 
-そもそもまだ実機で試せないので、実機検証可能になったときすぐ試せるように、現時点のExplaineについて自分なりに整理します。
+そもそもまだ実機で試せないので、実機検証可能になったときすぐ試せるように、現時点のExplainerについて自分なりに整理します。
 
 ### 3-1. Algorithm Policy
 
@@ -102,7 +105,7 @@ Algorithm Upgradesでは、普段のAssertionと同時にPQC対応パスキー�
 復旧時のシーケンスイメージ  
 ![](/images/passkey-pqc-migrate/webauthn_alg_upgrades_recovery.png)
 
-### 3-3. Explaineの2方式の違い（UXとRPの実装）
+### 3-3. Explainerの2方式の違い（UXとRPの実装）
 
 UXとしての違いはほぼなさそうです。どちらも通常の`get()`の中で新しいパスキーを作成するので、エンドユーザ目線ではいつも通りAsertionしたらいつの間にかPQC対応パスキーに移行していた、という見え方をすると思います。
 
