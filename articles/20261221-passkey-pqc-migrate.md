@@ -11,7 +11,7 @@ https://qiita.com/advent-calendar/2026/iddance
 
 本記事では、PQC対応済パスキーへの移行方式について、現在提案されている2つの方式と、2026年12月現在でも利用可能な方式について、それぞれ私の理解を整理します。
 
-## 1. パスキーのPCQ移行が必要な背景
+## 1. パスキーのPQC移行が必要な背景
 
 2026年12月5日に、OpenAIとAnthropicがPQC（Post-Quantum Cryptography／耐量子計算機暗号）への早期の移行を呼びかける共同声明を発表しました。
 
@@ -23,6 +23,11 @@ https://qiita.com/advent-calendar/2026/iddance
 ## 2. パスキーのPQC移行方式超概要
 
 ### 2-1. 2026年12月時点で利用可能なパスキーのPQC移行方式
+
+:::message
+2026/12/21より`Passkey Refresh`という名称でリリースされました
+https://passkeys.dev/docs/advanced/alg-migration/#passkey-refresh
+:::
 
 一応できますが、UXに課題ありです。
 
@@ -71,11 +76,11 @@ Assertion直後にAttestationする必要があり、エンドユーザ目線で
 * `preferredAlgs: []`
 * `extensions.algPolicy: {createAlgs:[], createExtensions:{}, deleteCredentials}`
 
-の2つを追加し、`get()`時にPCQ対応のアルゴリズムを指定し、Assertion前にPCQ対応パスキーを登録しなおすような移行処理を行います。
+の2つを追加し、`get()`時にPQC対応のアルゴリズムを指定し、Assertion前にPQC対応パスキーを登録しなおすような移行処理を行います。
 
 1. `preferredAlgs`で指定されたCOSEアルゴリズムの優先順位付きリストを確認
 2. `algPolicy.createAlgs`で指定されたCOSEアルゴリズムの優先度順のリストのうち、アカウント内で保持していないサポート対象の最適なアルゴリズムを使ってAuthenticatorがパスキーを作成
-3. 作成に成功すれば、`deleteCredentials`で指定したアルゴリズム（PCQ未対応のものを指定しておく想定）のパスキーを削除
+3. 作成に成功すれば、`deleteCredentials`で指定したアルゴリズム（PQC未対応のものを指定しておく想定）のパスキーを削除
 
 簡略化してますが、シーケンスイメージは以下の通りです。  
 ![](/images/passkey-pqc-migrate/webauthn_alg_policy.png)
@@ -135,3 +140,6 @@ https://github.com/w3c/webauthn/blob/main/explainers/alg-policy.md
 
 Algorithm Upgrades  
 https://github.com/w3c/webauthn/blob/main/explainers/alg-upgrades.md
+
+Passkey Refresh  
+https://passkeys.dev/docs/advanced/alg-migration/#passkey-refresh
